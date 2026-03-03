@@ -96,7 +96,7 @@ with st.spinner("Loading dataset..."):
     full_df = load_data()
 
 # Sidebar for configuration
-st.sidebar.title("⚙️ Model Configuration")
+st.sidebar.title(" Model Configuration")
 st.sidebar.markdown("Select a Machine Learning Model:")
 
 ml_type = st.sidebar.radio("Learning Type", ["Supervised Learning", "Unsupervised Learning"])
@@ -162,7 +162,7 @@ else:
     df['cyberbullying_type'] = st.session_state['y_unsupervised']
 
 if ml_type == "Supervised Learning":
-    st.markdown(f'<div class="sub-header">🧠 {model_choice}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="sub-header"> {model_choice}</div>', unsafe_allow_html=True)
     st.markdown("**Purpose:** To classify social media comments as cyberbullying or non-cyberbullying.")
     
     with st.spinner(f"Training {model_choice}..."):
@@ -184,7 +184,7 @@ if ml_type == "Supervised Learning":
         </div>
         """, unsafe_allow_html=True)
     
-    st.markdown("### 🔮 Make a Prediction")
+    st.markdown("###  Make a Prediction")
     st.markdown("Test the trained model with your own text in real-time.")
     user_input = st.text_area("Enter a comment to analyze:", placeholder="e.g. You are such a loser, no one likes you.")
     
@@ -202,7 +202,7 @@ if ml_type == "Supervised Learning":
                 st.error(f"**Prediction Result:** Cyberbullying 🚨")
 
 else:
-    st.markdown(f'<div class="sub-header">🔍 {model_choice}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="sub-header"> {model_choice}</div>', unsafe_allow_html=True)
     st.markdown("**Purpose:** To identify hidden patterns and group users or comments based on behavioral and textual similarity without predefined labels.")
     
     with st.spinner(f"Running {model_choice}..."):
@@ -235,14 +235,14 @@ else:
         if sil_score == 0.0:
             st.warning("Insufficient distinct clusters formed to calculate meaningful Silhouette Score. Try tuning the parameters.")
         
-    st.markdown("### 📊 Cluster Distribution")
+    st.markdown("###  Cluster Distribution")
     df_cluster = pd.DataFrame({'Cluster': labels})
     cluster_counts = df_cluster['Cluster'].value_counts().sort_index()
     if -1 in cluster_counts.index:
         cluster_counts = cluster_counts.rename(index={-1: 'Noise (-1)'})
     st.bar_chart(cluster_counts)
     
-    st.markdown("### 📝 Sample Comments from Clusters")
+    st.markdown("###  Sample Comments from Clusters")
     df['Cluster'] = labels
     
     view_options = []
